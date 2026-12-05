@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mezos Academy | Inscription</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #ffffff;
+    --ink: #000000;
+    --muted: #6b6b6b;
+    --line: #cfcfcf;
+    --accent: #7a1f2b;      /* deep wine, used only for focus, selection and errors */
+    --field-bg: #f6f6f4;
+    --serif: "Cormorant Garamond", "Times New Roman", serif;
+    --sans: "Jost", "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .wrap {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 36px 22px 56px;
+  }
+  header { text-align: center; }
+  .logo {
+    display: block;
+    width: 220px;
+    max-width: 70%;
+    height: auto;
+    margin: 0 auto 8px;
+  }
+  h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 2.3rem;
+    line-height: 1.1;
+    margin: 18px 0 10px;
+    letter-spacing: .2px;
+  }
+  .intro {
+    color: var(--muted);
+    margin: 0 auto 30px;
+    max-width: 34ch;
+  }
+
+  form { display: block; }
+  .field { margin-bottom: 22px; }
+  label, .legend {
+    display: block;
+    font-weight: 500;
+    font-size: .95rem;
+    margin-bottom: 7px;
+  }
+  .req { color: var(--accent); }
+
+  input[type="text"], input[type="tel"], select {
+    width: 100%;
+    font: inherit;
+    color: var(--ink);
+    background: var(--field-bg);
+    border: 0;
+    border-bottom: 1.5px solid var(--ink);
+    border-radius: 0;
+    padding: 13px 12px;
+    min-height: 48px;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  select {
+    background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%),
+                      linear-gradient(135deg, var(--ink) 50%, transparent 50%);
+    background-position: calc(100% - 20px) 21px, calc(100% - 14px) 21px;
+    background-size: 6px 6px, 6px 6px;
+    background-repeat: no-repeat;
+    padding-right: 38px;
+  }
+  input::placeholder { color: #9a9a9a; }
+  input:focus-visible, select:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .phone { display: flex; align-items: stretch; }
+  .phone .prefix {
+    display: flex; align-items: center;
+    padding: 0 12px;
+    background: var(--field-bg);
+    border-bottom: 1.5px solid var(--ink);
+    border-right: 1px solid var(--line);
+    color: var(--muted);
+    min-height: 48px;
+  }
+  .phone input { flex: 1; }
+
+  /* Yes / No choice shown as two large tappable options */
+  .choices { display: flex; gap: 10px; }
+  .choice { position: relative; flex: 1; }
+  .choice input {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    opacity: 0; margin: 0; cursor: pointer;
+  }
+  .choice span {
+    display: block;
+    text-align: center;
+    padding: 12px 10px;
+    min-height: 48px;
+    border: 1.5px solid var(--ink);
+    font-weight: 500;
+    transition: background .15s, color .15s;
+  }
+  .choice input:checked + span { background: var(--ink); color: #fff; }
+  .choice input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .error {
+    display: none;
+    color: var(--accent);
+    font-size: .88rem;
+    margin-top: 6px;
+  }
+  .field.invalid .error { display: block; }
+  .field.invalid input[type="text"],
+  .field.invalid input[type="tel"],
+  .field.invalid select { border-bottom-color: var(--accent); }
+
+  button[type="submit"] {
+    width: 100%;
+    font: inherit;
+    font-weight: 500;
+    font-size: 1.05rem;
+    background: var(--ink);
+    color: #fff;
+    border: 0;
+    min-height: 54px;
+    padding: 14px;
+    cursor: pointer;
+    margin-top: 8px;
+  }
+  button[type="submit"]:hover { background: #222; }
+  button[type="submit"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  button[disabled] { opacity: .6; cursor: default; }
+
+  .status { text-align: center; margin-top: 16px; min-height: 1.5em; font-size: .95rem; }
+  .status.fail { color: var(--accent); }
+
+  .done { display: none; text-align: center; padding: 30px 0 10px; }
+  .done h2 { font-family: var(--serif); font-size: 2rem; margin: 0 0 10px; }
+  .done p { color: var(--muted); margin: 0 auto; max-width: 32ch; }
+  body.sent form { display: none; }
+  body.sent .done { display: block; }
+  body.sent .intro { display: none; }
+  body.sent h1 { display: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img class="logo" src="logo.jpg" alt="Mezos Academy">
+    <h1>Inscription</h1>
+    <p class="intro">Remplissez le formulaire, nous vous contacterons rapidement pour finaliser votre inscription.</p>
+  </header>
+
+  <form id="regForm" novalidate>
+
+    <div class="field">
+      <label for="nom">Nom <span class="req">*</span></label>
+      <input type="text" id="nom" name="nom" autocomplete="family-name">
+      <div class="error">Veuillez saisir votre nom.</div>
+    </div>
+
+    <div class="field">
+      <label for="prenom">Prénom <span class="req">*</span></label>
+      <input type="text" id="prenom" name="prenom" autocomplete="given-name">
+      <div class="error">Veuillez saisir votre prénom.</div>
+    </div>
+
+    <div class="field">
+      <label for="tel">Numéro de téléphone <span class="req">*</span></label>
+      <div class="phone">
+        <span class="prefix">+213</span>
+        <input type="tel" id="tel" name="tel" inputmode="numeric" autocomplete="tel-national" placeholder="5 50 00 00 00">
+      </div>
+      <div class="error">Veuillez saisir un numéro valide.</div>
+    </div>
+
+    <div class="field">
+      <div class="legend">Baccalauréat <span class="req">*</span></div>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="bac" value="Oui"><span>Oui</span></label>
+        <label class="choice"><input type="radio" name="bac" value="Non"><span>Non</span></label>
+      </div>
+      <div class="error">Veuillez choisir une réponse.</div>
+    </div>
+
+    <div class="field">
+      <label for="formation">Type de formation <span class="req">*</span></label>
+      <select id="formation" name="formation">
+        <option value="">Choisir…</option>
+        <!-- EDIT: replace these options with your real training types -->
+        <option>Formation 1</option>
+        <option>Formation 2</option>
+        <option>Formation 3</option>
+      </select>
+      <div class="error">Veuillez choisir une formation.</div>
+    </div>
+
+    <button type="submit" id="send">Envoyer mon inscription</button>
+    <div class="status" id="status" role="status" aria-live="polite"></div>
+  </form>
+
+  <div class="done" id="done">
+    <h2>Merci !</h2>
+    <p>Votre inscription a bien été envoyée. Nous vous contacterons très bientôt.</p>
+  </div>
+
+</div>
+
+<script>
+  // Address of the Python server. Same origin by default (server.py also serves this page).
+  // If the page is hosted elsewhere, put the full server URL here, e.g. "https://my-server.com/api/register".
+  const API_URL = "/api/register";
+
+  const form = document.getElementById("regForm");
+  const statusBox = document.getElementById("status");
+  const sendBtn = document.getElementById("send");
+
+  function setInvalid(el, bad) {
+    el.closest(".field").classList.toggle("invalid", bad);
+  }
+
+  function validate() {
+    let ok = true;
+    const nom = form.nom, prenom = form.prenom, tel = form.tel, formation = form.formation;
+
+    const bad = [
+      [nom, nom.value.trim().length < 2],
+      [prenom, prenom.value.trim().length < 2],
+      // Accepts 9 digits (without the leading 0) or 10 digits (with it)
+      [tel, !/^0?[567]\d{8}$/.test(tel.value.replace(/\s|-|\./g, ""))],
+      [formation, !formation.value],
+    ];
+    bad.forEach(([el, isBad]) => { setInvalid(el, isBad); if (isBad) ok = false; });
+
+    const bacChecked = form.querySelector('input[name="bac"]:checked');
+    setInvalid(form.querySelector('input[name="bac"]'), !bacChecked);
+    if (!bacChecked) ok = false;
+
+    return ok;
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    statusBox.textContent = "";
+    statusBox.classList.remove("fail");
+    if (!validate()) {
+      const first = form.querySelector(".field.invalid");
+      if (first) first.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+
+    const digits = form.tel.value.replace(/\D/g, "").replace(/^0/, "");
+    const payload = {
+      nom: form.nom.value.trim(),
+      prenom: form.prenom.value.trim(),
+      tel: "+213" + digits,
+      bac: form.querySelector('input[name="bac"]:checked').value,
+      formation: form.formation.value,
+    };
+
+    sendBtn.disabled = true;
+    sendBtn.textContent = "Envoi en cours…";
+    try {
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      document.body.classList.add("sent");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch (err) {
+      statusBox.textContent = "L'envoi a échoué. Vérifiez votre connexion et réessayez.";
+      statusBox.classList.add("fail");
+      sendBtn.disabled = false;
+      sendBtn.textContent = "Envoyer mon inscription";
+    }
+  });
+
+  // Clear an error as soon as the person fixes the field
+  form.addEventListener("input", (e) => setInvalid(e.target, false));
+  form.addEventListener("change", (e) => setInvalid(e.target, false));
+</script>
+</body>
+</html>
